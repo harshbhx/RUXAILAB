@@ -576,9 +576,10 @@
                         >
                           Observations added
                         </v-chip>
-                        <span class="table-preview text-grey-900">
-                          {{ item.observationPreview }}
-                        </span>
+                        <ExpandableText
+                          class="text-grey-900"
+                          :text="item.observationPreview"
+                        />
                       </div>
                     </template>
 
@@ -674,6 +675,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { formatTime } from '@/shared/utils/timeUtils'
 import TaskDetailsModal from './TaskDetailsModal.vue'
 import SessionAnalyticsDialog from '../dialogs/SessionAnalyticsDialog.vue'
+import ExpandableText from '@/shared/components/ExpandableText.vue'
 import { useI18n } from 'vue-i18n'
 import { useFilterDefinitions } from './useFilterDefinitions'
 import {
