@@ -1,0 +1,33 @@
+name: screenshot-2870
+
+on:
+  push:
+    branches: [ci/2870-screenshot]
+
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+        env:
+          HUSKY: '0'
+      - run: npm i --no-save --legacy-peer-deps vite@6 @vitejs/plugin-vue@5 playwright@1.49
+      - run: npx playwright install --with-deps chromium
+      - name: Serve harness and take screenshots
+        run: |
+          npx vite --config harness/vite.config.mjs --port 5173 --strictPort > vite.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:5173/ > /dev/null && break; sleep 1; done
+          mkdir -p shots
+          node harness/shoot.mjs
+      - if: always()
+        run: cat vite.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: shots
