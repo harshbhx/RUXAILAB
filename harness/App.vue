@@ -1,6 +1,7 @@
 <template>
   <v-app>
-    <v-main class="pa-6" style="background: #fff; width: 1280px">
+    <v-main style="background: #fff">
+      <div id="shot" class="pa-6" style="width: 1100px">
       <h3 class="text-h6 mb-2">{{ title }}</h3>
       <v-data-table
         :headers="headers"
@@ -32,6 +33,7 @@
         </template>
       </v-data-table>
       <div id="row-clicks" :data-count="rowClicks" />
+      </div>
     </v-main>
   </v-app>
 </template>
